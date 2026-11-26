@@ -131,3 +131,12 @@
   .fl-btn { transition: background-color var(--fl-med) ease, border-color var(--fl-med) ease, color var(--fl-med) ease; }
   .fl-btn:active { transform: none; }
 }
+
+/* 스크롤 등장 모션: RevealRoot가 화면 밖 요소에만 fl-pending을 붙입니다 */
+.fl [data-reveal] {
+  transition: opacity 700ms ease, transform 900ms var(--fl-ease-out);
+}
+.fl .fl-pending {
+  opacity: 0;
+  transform: translateY(28px);
+}

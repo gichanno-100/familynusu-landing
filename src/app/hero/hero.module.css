@@ -1,0 +1,573 @@
+/* ================= 히어로 시안 (콘셉트 A: Night Engineering) ================= */
+
+.page {
+  min-height: 100svh;
+  background: var(--fl-navy);
+  color: var(--fl-ivory);
+  overflow-x: clip;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(760px, 100svh);
+  overflow: clip;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 58% 40%;
+  /* 흑백 + 대비: 참고 사진의 색을 지우고 산업 현장의 명암만 남깁니다 */
+  filter: grayscale(1) contrast(1.18) brightness(0.78);
+}
+
+/* 네이비 색 입히기: 사진 컨테이너 안에서만 섞어 사진의 명암은 살립니다 */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #3a5476;
+  mix-blend-mode: color;
+}
+
+/* 왼쪽 글자 영역을 위한 어둠 + 하단 서비스 바로 이어지는 어둠 */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(90deg, rgb(16 27 41 / 0.94) 0%, rgb(16 27 41 / 0.78) 36%, rgb(16 27 41 / 0.3) 70%, rgb(16 27 41 / 0.45) 100%),
+    linear-gradient(0deg, rgb(16 27 41 / 0.85) 0%, rgb(16 27 41 / 0) 30%),
+    linear-gradient(180deg, rgb(16 27 41 / 0.6) 0%, rgb(16 27 41 / 0) 22%);
+}
+
+/* 기하학 그래픽 */
+.geo {
+  position: absolute;
+  z-index: -1;
+  right: max(var(--fl-gutter), calc((100vw - var(--fl-container)) / 2 + var(--fl-gutter)));
+  top: 15%;
+  height: 66%;
+  width: auto;
+  overflow: visible;
+}
+.geoFill {
+  fill: var(--fl-bronze);
+  opacity: 0.86;
+  mix-blend-mode: multiply;
+}
+.geoLine {
+  fill: none;
+  stroke: var(--fl-ivory);
+  stroke-opacity: 0.38;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.geoTick {
+  stroke: var(--fl-bronze);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.heroInner {
+  align-self: center;
+  padding-top: 128px;
+  padding-bottom: 72px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin: 0 0 32px;
+  color: var(--fl-bronze);
+  line-height: 1.6;
+}
+.rule {
+  flex: none;
+  width: 48px;
+  height: 1px;
+  margin-top: 0.8em;
+  background: currentColor;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fl-display);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.035em;
+  color: var(--fl-white);
+}
+/* 줄 단위 마스크: 글자가 아래에서 올라오며 드러납니다 */
+.line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.04em;
+}
+.line > span {
+  display: inline-block;
+}
+
+.sub {
+  max-width: 34em;
+  margin: 32px 0 0;
+  font-size: var(--fl-lead);
+  line-height: 1.7;
+  color: rgb(245 245 242 / 0.82);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 44px;
+}
+
+.meta {
+  position: absolute;
+  right: max(var(--fl-gutter), calc((100vw - var(--fl-container)) / 2 + var(--fl-gutter)));
+  bottom: 148px;
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  color: var(--fl-mute-dark);
+}
+
+/* ---------- 하단 서비스 바 ---------- */
+.servicebar {
+  position: relative;
+  background: rgb(37 43 50 / 0.82);
+  border-top: 1px solid var(--fl-line-dark);
+}
+.servicebar ul {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr 1fr;
+  margin: 0 auto;
+  list-style: none;
+}
+.servicebar li + li {
+  border-left: 1px solid var(--fl-line-dark);
+}
+.servicebar a {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 4px;
+  padding: 30px 28px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--fl-med) ease;
+}
+.servicebar li:first-child a {
+  padding-left: 0;
+}
+.servicebar a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 2px;
+  background: var(--fl-bronze);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--fl-med) var(--fl-ease-out);
+}
+.sbNo {
+  grid-row: span 2;
+  color: var(--fl-bronze);
+  padding-top: 4px;
+}
+.sbKo {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sbEn {
+  color: var(--fl-mute-dark);
+  font-weight: 500;
+}
+/* 대표 서비스 칸: 브론즈 선 상시 표시, 글자 크게 */
+.sbFeatured a {
+  background: rgb(16 27 41 / 0.55);
+}
+.sbFeatured a::before {
+  transform: scaleX(1);
+}
+.sbFeatured .sbKo {
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+.sbFeatured .sbEn {
+  color: rgb(245 245 242 / 0.78);
+}
+.servicebar li:not(.sbFeatured) .sbKo {
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .servicebar a:hover::before {
+    transform: scaleX(1);
+  }
+}
+.servicebar a:focus-visible::before {
+  transform: scaleX(1);
+}
+
+/* ---------- 등장 모션 (첫 진입 1회) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .photo img {
+    animation: settle 1800ms var(--fl-ease-out) both;
+  }
+  .geoFill {
+    animation: wipe 1100ms var(--fl-ease-in-out) 300ms both;
+  }
+  .geoLine,
+  .geoTick {
+    animation: fade 900ms ease 700ms both;
+  }
+  .eyebrow {
+    animation: fade 700ms ease 100ms both;
+  }
+  .line > span {
+    animation: rise 900ms var(--fl-ease-out) 180ms both;
+  }
+  .line + .line > span {
+    animation-delay: 270ms;
+  }
+  .sub,
+  .actions {
+    animation: up 700ms var(--fl-ease-out) 520ms both;
+  }
+  .actions {
+    animation-delay: 600ms;
+  }
+  .servicebar {
+    animation: up 700ms var(--fl-ease-out) 760ms both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .title,
+  .sub,
+  .actions,
+  .servicebar {
+    animation: fade 400ms ease both;
+  }
+}
+@keyframes settle {
+  from { transform: scale(1.06); }
+}
+@keyframes wipe {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes rise {
+  from { transform: translateY(105%); }
+}
+@keyframes up {
+  from { opacity: 0; transform: translateY(16px); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+/* ---------- SECTION 03 미리보기: 밝은 에디토리얼 ---------- */
+.intro {
+  padding-block: var(--fl-section);
+  background: var(--fl-ivory);
+  color: var(--fl-graphite);
+}
+.introGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--fl-gap);
+  row-gap: 64px;
+}
+.introHead {
+  grid-column: 1 / 9;
+}
+.introHead [class~="fl-label"] {
+  margin: 0 0 24px;
+  color: var(--fl-bronze-deep);
+}
+.introHead h2 {
+  margin: 0;
+  font-size: var(--fl-h2);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--fl-navy);
+}
+
+.introText {
+  grid-column: 1 / 6;
+  grid-row: 2;
+  align-self: end;
+}
+.introText p {
+  margin: 0;
+  font-size: var(--fl-lead);
+  line-height: 1.75;
+}
+.scope {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--fl-navy);
+}
+.scope li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--fl-line-light);
+  font-weight: 600;
+}
+.scope [class~="fl-label"] {
+  color: var(--fl-bronze-deep);
+}
+.scopeMain {
+  grid-column: 1 / -1;
+  font-size: 1.25rem;
+  font-weight: 800 !important;
+  color: var(--fl-navy);
+}
+.scopeTag {
+  margin-left: auto;
+  padding: 3px 8px;
+  background: var(--fl-navy);
+  color: var(--fl-ivory);
+  font-size: 0.75rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.introBig,
+.introSmall {
+  position: relative;
+  margin: 0;
+}
+.introBig {
+  grid-column: 7 / 13;
+  grid-row: 2 / 4;
+}
+.introBig img,
+.introSmall img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--fl-ease-out);
+}
+.introBig img {
+  aspect-ratio: 4 / 5;
+  object-position: 45% 50%;
+}
+.introSmall {
+  grid-column: 2 / 6;
+  grid-row: 3;
+}
+.introSmall img {
+  aspect-ratio: 16 / 10;
+}
+/* 레퍼런스 03의 노란 블록을 브론즈로: 사진 뒤에 겹치는 면 */
+.introSmall::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  bottom: -24px;
+  width: 42%;
+  height: 56%;
+  background: var(--fl-bronze);
+  z-index: 0;
+}
+.introSmall img {
+  position: relative;
+  z-index: 1;
+}
+.introBig,
+.introSmall {
+  overflow: visible;
+}
+.introBig > img,
+.introSmall > img {
+  clip-path: inset(0);
+}
+figure.introBig figcaption,
+figure.introSmall figcaption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: var(--fl-small);
+  color: var(--fl-mute-light);
+}
+/* 업체 사진이 들어갈 자리 */
+.slot {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  height: 100%;
+  min-height: 240px;
+  padding: 24px;
+  border: 1px dashed rgb(37 43 50 / 0.35);
+  background: #ebebe6;
+  color: var(--fl-mute-light);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.slot span {
+  font-weight: 700;
+  color: var(--fl-graphite);
+}
+.slot small {
+  font-size: var(--fl-small);
+}
+.introBig .slot {
+  aspect-ratio: 4 / 5;
+}
+.introSmall .slot {
+  aspect-ratio: 16 / 10;
+}
+
+.badgeReal {
+  padding: 4px 8px;
+  background: var(--fl-navy);
+  color: var(--fl-ivory);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) {
+  .introBig:hover img,
+  .introSmall:hover img {
+    transform: scale(1.03);
+  }
+}
+
+.draftNote {
+  padding: 28px var(--fl-gutter) 40px;
+  background: var(--fl-ivory);
+  color: var(--fl-mute-light);
+  font-size: var(--fl-small);
+  border-top: 1px solid var(--fl-line-light);
+}
+.draftNote p {
+  max-width: var(--fl-container);
+  margin: 0 auto;
+}
+.draftNote a {
+  color: var(--fl-bronze-deep);
+}
+
+/* ---------- 모바일 하단 고정 전화 ---------- */
+.mobileCall {
+  display: none;
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1080px) {
+  .introHead { grid-column: 1 / -1; }
+  .introText { grid-column: 1 / 7; }
+  .introBig { grid-column: 7 / 13; }
+  .introSmall { grid-column: 1 / 6; }
+}
+
+@media (max-width: 760px) {
+  .page {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    min-height: 100svh;
+  }
+  .photo img {
+    object-position: 70% 50%;
+  }
+  .overlay {
+    background:
+      linear-gradient(0deg, rgb(16 27 41 / 0.97) 0%, rgb(16 27 41 / 0.84) 48%, rgb(16 27 41 / 0.5) 100%);
+  }
+  .geo {
+    top: 92px;
+    right: -40px;
+    height: 40%;
+    opacity: 0.35;
+  }
+  .heroInner {
+    align-self: end;
+    padding-top: 160px;
+    padding-bottom: 40px;
+  }
+  .eyebrow { margin-bottom: 20px; }
+  .rule { width: 28px; }
+  .title { font-size: clamp(2.125rem, 9.2vw, 2.75rem); }
+  .sub { margin-top: 20px; font-size: 1rem; }
+  .sub br { display: none; }
+  .actions { margin-top: 28px; }
+  .actions [class~="fl-btn"] { flex: 1 1 100%; }
+  .meta { display: none; }
+  .servicebar ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 0;
+  }
+  .servicebar li + li { border-left: 0; }
+  .servicebar .sbFeatured { grid-column: 1 / -1; }
+  .servicebar li + li { border-top: 1px solid var(--fl-line-dark); }
+  .servicebar li:nth-child(4) { border-left: 1px solid var(--fl-line-dark); }
+  .sbFeatured .sbKo { font-size: 1.125rem; }
+  .servicebar a,
+  .servicebar li:first-child a {
+    padding: 18px var(--fl-gutter);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sbNo { grid-row: auto; padding-top: 0; }
+  .sbKo { font-size: 1rem; }
+  .servicebar li:not(.sbFeatured) .sbEn { display: none; }
+
+  .introGrid { row-gap: 40px; }
+  .introHead,
+  .introText,
+  .introBig,
+  .introSmall {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .introBig img { aspect-ratio: 4 / 3; }
+  .introSmall { margin-left: 24px; }
+  .scope { grid-template-columns: minmax(0, 1fr); }
+
+  .mobileCall {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: calc(64px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--fl-bronze);
+    color: var(--fl-navy);
+    font-weight: 800;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+  .mobileCall svg { width: 20px; height: 20px; }
+  .mobileCall:active { background: var(--fl-bronze-hover); }
+}

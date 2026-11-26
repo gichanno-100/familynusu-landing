@@ -1,0 +1,133 @@
+/*
+ * FAMILY LEAK 디자인 토큰
+ * .fl 클래스 안에서만 적용되므로 다른 페이지(이전 시안)와 섞이지 않습니다.
+ * 대비 확인(WCAG): 브론즈/네이비 7.12, 아이보리/네이비 15.88, 그래파이트/아이보리 13.08,
+ * 브론즈/아이보리 2.23(글자 금지: 선과 도형에만), 진한 브론즈/아이보리 5.41(밝은 배경의 강조 글자)
+ */
+.fl {
+  /* 색상: 브리프 지정값 */
+  --fl-navy: #101b29;          /* Primary */
+  --fl-graphite: #252b32;      /* Secondary, 밝은 배경의 본문 */
+  --fl-ivory: #f5f5f2;         /* Background */
+  --fl-white: #ffffff;
+  --fl-bronze: #d99a32;        /* Accent: 어두운 배경, 선, 도형 */
+  --fl-bronze-hover: #e6ad4f;
+  --fl-bronze-deep: #8a5a12;   /* 밝은 배경 위 강조 글자 */
+  --fl-navy-2: #16243a;        /* 네이비 한 단계 밝은 면 */
+  --fl-mute-dark: #a9b2bc;     /* 어두운 배경의 보조 글자 */
+  --fl-mute-light: #5d6670;    /* 밝은 배경의 보조 글자 */
+  --fl-line-dark: rgb(245 245 242 / 0.14);
+  --fl-line-light: rgb(37 43 50 / 0.14);
+
+  /* 서체: 한글 Pretendard, 영문 Inter */
+  --fl-font-ko: "Pretendard Variable", Pretendard, var(--font-inter), system-ui, sans-serif;
+  --fl-font-en: var(--font-inter), "Pretendard Variable", Pretendard, system-ui, sans-serif;
+
+  /* 크기 단계 */
+  --fl-display: clamp(2.6rem, 5.4vw + 0.4rem, 5.75rem);
+  --fl-h2: clamp(2rem, 3.2vw + 0.5rem, 3.75rem);
+  --fl-h3: clamp(1.25rem, 0.8vw + 0.9rem, 1.75rem);
+  --fl-lead: clamp(1.0625rem, 0.4vw + 0.95rem, 1.3125rem);
+  --fl-body: 1.0625rem;
+  --fl-small: 0.875rem;
+  --fl-label: 0.75rem;
+
+  /* 간격과 격자 */
+  --fl-container: 1440px;
+  --fl-gutter: clamp(20px, 5vw, 80px);
+  --fl-gap: clamp(16px, 2vw, 32px);
+  --fl-section: clamp(96px, 12vw, 176px);
+
+  /* 모션: Emil 기준 커스텀 곡선 */
+  --fl-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --fl-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --fl-fast: 160ms;
+  --fl-med: 240ms;
+
+  font-family: var(--fl-font-ko);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.fl *,
+.fl *::before,
+.fl *::after {
+  box-sizing: border-box;
+}
+
+.fl :focus-visible {
+  outline: 2px solid var(--fl-bronze);
+  outline-offset: 3px;
+}
+
+/* 소제목 라벨: 한국어 문구용. 숫자는 Inter로 표시됩니다 */
+.fl-label {
+  font-family: var(--fl-font-ko);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.fl-container {
+  width: 100%;
+  max-width: var(--fl-container);
+  margin-inline: auto;
+  padding-inline: var(--fl-gutter);
+}
+
+/* 버튼 */
+.fl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font: 700 1rem/1 var(--fl-font-ko);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--fl-med) ease,
+    border-color var(--fl-med) ease,
+    color var(--fl-med) ease,
+    transform var(--fl-fast) var(--fl-ease-out);
+}
+.fl-btn:active {
+  transform: scale(0.97);
+}
+.fl-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.fl-btn--bronze {
+  background: var(--fl-bronze);
+  color: var(--fl-navy);
+}
+.fl-btn--ghost {
+  border-color: rgb(245 245 242 / 0.4);
+  color: var(--fl-ivory);
+}
+.fl-btn--ghost-dark {
+  border-color: var(--fl-line-light);
+  color: var(--fl-graphite);
+}
+.fl-btn--navy {
+  background: var(--fl-navy);
+  color: var(--fl-ivory);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fl-btn--bronze:hover { background: var(--fl-bronze-hover); }
+  .fl-btn--ghost:hover { border-color: var(--fl-ivory); background: rgb(245 245 242 / 0.06); }
+  .fl-btn--ghost-dark:hover { border-color: var(--fl-graphite); }
+  .fl-btn--navy:hover { background: var(--fl-navy-2); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fl-btn { transition: background-color var(--fl-med) ease, border-color var(--fl-med) ease, color var(--fl-med) ease; }
+  .fl-btn:active { transform: none; }
+}
